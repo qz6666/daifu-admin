@@ -1,0 +1,57 @@
+{
+  "desc": "代付 H5 原型 · 纯前端演示，不接任何真实支付",
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0",
+  "appid": "touristappid",
+  "projectname": "daifu-miniprogram-demo",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "newFeature": true,
+    "coverView": true,
+    "nodeModules": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "scopeDataCheck": false,
+    "uglifyFileName": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
+    "uploadWithSourceMap": true,
+    "compileHotReLoad": false,
+    "lazyloadPlaceholderEnable": false,
+    "useMultiFrameRuntime": true,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useIsolateContext": true,
+    "userConfirmedBundleSwitch": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "disableUseStrict": false,
+    "minifyWXML": true,
+    "showES6CompileOption": false,
+    "useCompilerPlugins": false
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        { "name": "首页", "pathName": "pages/index/index", "query": "", "scene": null },
+        { "name": "商品详情", "pathName": "pages/detail/detail", "query": "id=p1", "scene": null },
+        { "name": "收银台", "pathName": "pages/cashier/cashier", "query": "", "scene": null },
+        { "name": "支付成功", "pathName": "pages/success/success", "query": "", "scene": null },
+        { "name": "分享海报", "pathName": "pages/poster/poster", "query": "", "scene": null },
+        { "name": "我的订单", "pathName": "pages/orders/orders", "query": "", "scene": null },
+        { "name": "我的", "pathName": "pages/me/me", "query": "", "scene": null },
+        { "name": "代付落地页", "pathName": "pages/share/share", "query": "no=202611271340011234", "scene": null }
+      ]
+    }
+  }
+}

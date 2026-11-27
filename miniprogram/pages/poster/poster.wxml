@@ -1,0 +1,37 @@
+<view class="page" style="background:{{theme.bg}};">
+  <view class="poster-wrap">
+
+    <!-- 海报：优先显示导出的图片，导出前显示 canvas -->
+    <view class="poster-frame">
+      <image
+        wx:if="{{posterPath}}"
+        class="poster-img"
+        src="{{posterPath}}"
+        mode="widthFix"
+        bindtap="onPreview"
+      />
+      <canvas
+        wx:else
+        type="2d"
+        id="poster"
+        class="poster-canvas"
+      ></canvas>
+    </view>
+
+    <view wx:if="{{drawing}}" class="drawing-tip" style="color:{{theme.sub}};">正在生成海报…</view>
+
+    <view wx:else class="poster-tip" style="color:{{theme.sub}};">
+      <view>长按保存图片，发给好友</view>
+      <view>TA 扫码或打开链接即可代付</view>
+    </view>
+
+    <view class="btns">
+      <view class="btn-main" style="background:{{theme.grad}};" bindtap="onSave">保存海报到本地</view>
+      <view class="btn-ghost" style="border-color:{{theme.line}};color:{{theme.text}};margin-top:20rpx;" bindtap="onCopy">复制代付链接</view>
+    </view>
+
+    <view class="poster-note" style="color:{{theme.sub}};">
+      链接与二维码均为演示占位，不指向任何真实支付页
+    </view>
+  </view>
+</view>

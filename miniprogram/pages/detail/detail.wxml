@@ -1,0 +1,76 @@
+<view wx:if="{{product}}" class="page" style="background:{{theme.bg}};">
+
+  <!-- 商品大图 -->
+  <view class="hero" style="background:{{theme.thumbBg}};">
+    <image wx:if="{{product.img}}" class="hero-img" src="{{product.img}}" mode="aspectFit" />
+    <text wx:else class="hero-emoji">{{product.emoji}}</text>
+  </view>
+
+  <view class="body">
+    <!-- 价格 -->
+    <view class="price-row row center">
+      <view class="price" style="color:{{theme.accent}};">
+        <text class="price-yen">¥</text>{{product.price}}
+      </view>
+      <view wx:if="{{product.old > product.price}}" class="price-old">¥{{product.old}}</view>
+      <view class="pill-demo" style="margin-left:auto;">演示数据</view>
+    </view>
+
+    <view class="name" style="color:{{theme.text}};">{{product.name}}</view>
+    <view class="sub" style="color:{{theme.sub}};">{{product.desc}} · 已有 {{product.sold}} 人付过</view>
+
+    <!-- 规格 -->
+    <view class="field">
+      <view class="label" style="color:{{theme.text}};">选择规格</view>
+      <view class="spec-row">
+        <view
+          wx:for="{{specs}}"
+          wx:key="*this"
+          class="spec {{spec === index ? 'spec-on' : ''}}"
+          style="{{spec === index
+            ? 'border-color:' + theme.primary + ';color:' + theme.primary + ';background:' + theme.specOn + ';font-weight:600;'
+            : 'border-color:' + theme.line + ';color:' + theme.chipFg + ';background:' + theme.chipBg + ';'}}"
+          data-i="{{index}}"
+          bindtap="onSpec"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 数量 -->
+    <view class="field">
+      <view class="label" style="color:{{theme.text}};">数量</view>
+      <view class="qty row center" style="border-color:{{theme.line}};">
+        <view class="qty-btn" bindtap="onMinus" style="color:{{theme.text}};">−</view>
+        <view class="qty-num" style="color:{{theme.text}};">{{qty}}</view>
+        <view class="qty-btn" bindtap="onPlus" style="color:{{theme.text}};">＋</view>
+      </view>
+    </view>
+
+    <!-- 留言 -->
+    <view class="field">
+      <view class="label" style="color:{{theme.text}};">给 TA 留句话（可选）</view>
+      <textarea
+        class="note"
+        value="{{note}}"
+        placeholder="例如：天冷了，记得吃热乎的～"
+        placeholder-class="note-ph"
+        maxlength="100"
+        style="background:{{theme.card}};border-color:{{theme.line}};color:{{theme.text}};"
+        bindinput="onNote"
+      />
+    </view>
+
+    <view class="tip" style="color:{{theme.sub}};">
+      本页面为 UI 原型演示，提交后不会发生任何真实扣款
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom row center" style="background:{{theme.card}};border-top-color:{{theme.line}};">
+    <view class="bb-price">
+      <view class="bb-label" style="color:{{theme.sub}};">合计</view>
+      <view class="bb-amount" style="color:{{theme.accent}};">{{totalText}}</view>
+    </view>
+    <view class="btn-main flex1" style="background:{{theme.grad}};" bindtap="onSubmit">提交订单</view>
+  </view>
+</view>

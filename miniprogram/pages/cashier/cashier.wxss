@@ -1,0 +1,70 @@
+/* ===== 收银台 ===== */
+.page { min-height: 100vh; padding-bottom: 40rpx; }
+
+.top {
+  padding: 44rpx 40rpx 52rpx;
+  text-align: center;
+}
+.who { font-size: 24rpx; color: #fff; opacity: .85; margin-bottom: 16rpx; }
+.amt {
+  font-size: 84rpx; font-weight: 800; color: #fff;
+  letter-spacing: -3rpx; line-height: 1;
+}
+.amt-yen { font-size: 40rpx; font-weight: 700; margin-right: 4rpx; }
+.cd { margin-top: 24rpx; font-size: 24rpx; color: #fff; opacity: .9; }
+.cd-num { font-weight: 700; }
+
+/* 摘要 */
+.summary {
+  margin: -32rpx 32rpx 0;
+  padding: 24rpx;
+  box-shadow: 0 8rpx 30rpx -12rpx rgba(20,30,50,.18);
+}
+.sm-emoji {
+  width: 96rpx; height: 96rpx; border-radius: 22rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 46rpx; margin-right: 20rpx; flex-shrink: 0;
+}
+.sm-img { width: 100%; height: 100%; }
+.sm-meta { min-width: 0; }
+.sm-name { font-size: 27rpx; font-weight: 600; }
+.sm-sub { font-size: 22rpx; margin-top: 8rpx; }
+
+/* 支付方式 */
+.pay-list { padding: 28rpx 32rpx 0; }
+.pay-item {
+  border-radius: 28rpx;
+  border-width: 3rpx; border-style: solid;
+  padding: 26rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+.pay-ico {
+  width: 68rpx; height: 68rpx; border-radius: 20rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34rpx; margin-right: 22rpx; flex-shrink: 0;
+}
+.pay-meta { min-width: 0; }
+.pay-name { font-size: 28rpx; font-weight: 600; }
+.pay-desc { font-size: 22rpx; margin-top: 6rpx; }
+
+.radio {
+  width: 38rpx; height: 38rpx; border-radius: 50%;
+  border-width: 3rpx; border-style: solid;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.radio-dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: #fff; }
+
+/* 警告 */
+.warn {
+  margin: 12rpx 32rpx 0;
+  padding: 24rpx 26rpx;
+  border-radius: 24rpx;
+  font-size: 22rpx; line-height: 1.7;
+  background: rgba(255, 176, 32, .1);
+  border: 1rpx solid rgba(255, 176, 32, .3);
+  color: #a06a00;
+}
+.warn-strong { font-weight: 700; }
+
+.confirm-wrap { padding: 36rpx 32rpx calc(24rpx + env(safe-area-inset-bottom)); }

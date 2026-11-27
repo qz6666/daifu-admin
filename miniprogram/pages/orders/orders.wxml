@@ -1,0 +1,72 @@
+<view class="page" style="background:{{theme.bg}};">
+
+  <!-- 筛选 -->
+  <view class="tabs row">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="id"
+      class="tab {{tab === item.id ? 'tab-on' : ''}}"
+      style="{{tab === item.id ? 'background:' + theme.card + ';color:' + theme.text + ';font-weight:700;' : 'color:' + theme.sub + ';'}}"
+      data-id="{{item.id}}"
+      bindtap="onTab"
+    >{{item.name}}</view>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list">
+    <view
+      wx:for="{{orders}}"
+      wx:key="no"
+      class="oc"
+      style="background:{{theme.card}};"
+    >
+      <view class="oc-head row between">
+        <text class="oc-no" style="color:{{theme.sub}};">{{item.no}}</text>
+        <text class="oc-st {{item.statusCls}}">{{item.statusText}}</text>
+      </view>
+
+      <view class="oc-body row center" bindtap="onOpen" data-no="{{item.no}}">
+        <view class="oc-thumb" style="background:{{theme.thumbBg}};">
+          <image wx:if="{{item.img}}" class="oc-img" src="{{item.img}}" mode="aspectFit" />
+          <text wx:else>{{item.emoji}}</text>
+        </view>
+        <view class="flex1 oc-meta">
+          <view class="oc-name ellipsis" style="color:{{theme.text}};">{{item.title}}</view>
+          <view class="oc-sub" style="color:{{theme.sub}};">{{item.time}} · {{item.payName || '未支付'}}</view>
+        </view>
+        <view class="oc-amt" style="color:{{theme.accent}};">{{item.amountText}}</view>
+      </view>
+
+      <view class="oc-foot row">
+        <view
+          wx:if="{{item.status === 'wait'}}"
+          class="oc-btn oc-btn-primary"
+          style="background:{{theme.grad}};"
+          data-no="{{item.no}}"
+          catchtap="onPay"
+        >去支付</view>
+        <view
+          wx:if="{{item.status === 'paid'}}"
+          class="oc-btn"
+          style="border-color:{{theme.line}};color:{{theme.text}};"
+          data-no="{{item.no}}"
+          catchtap="onPoster"
+        >分享海报</view>
+        <view
+          class="oc-btn"
+          style="border-color:{{theme.line}};color:{{theme.text}};"
+          data-no="{{item.no}}"
+          catchtap="onOpen"
+        >订单详情</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空 -->
+  <view wx:if="{{orders.length === 0}}" class="empty" style="color:{{theme.sub}};">
+    <view class="empty-icon">🧾</view>
+    <view>还没有订单</view>
+    <view class="empty-sub">去首页挑一件送给 TA 吧</view>
+    <view class="empty-btn" style="background:{{theme.grad}};" bindtap="goHome">去逛逛</view>
+  </view>
+</view>

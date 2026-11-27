@@ -1,0 +1,19 @@
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  height: calc(112rpx + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  flex-direction: row;
+  border-top-width: 1rpx;
+  border-top-style: solid;
+  z-index: 100;
+}
+
+.tb-item {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+
+.tb-icon { font-size: 40rpx; line-height: 1; }
+.tb-text { font-size: 20rpx; margin-top: 8rpx; }

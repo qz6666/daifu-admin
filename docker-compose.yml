@@ -1,0 +1,53 @@
+services:
+  daifu:
+    build: .
+    container_name: daifu
+    restart: unless-stopped
+    ports:
+      # 只监听本机，让 Nginx 转发进来（更安全）
+      - "127.0.0.1:3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      TRUST_PROXY: "1"
+      TZ: Asia/Shanghai
+    volumes:
+      # 数据持久化（删容器不丢数据）
+      - ./server/data:/app/server/data
+      - ./admin/uploads:/app/admin/uploads
+      - ./backups:/app/backups
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3000/api/ping',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "7"
+    security_opt:
+      - no-new-privileges:true
+
+  # 可选：带 HTTPS 的反向代理
+  # 用之前先改 Caddyfile 里的域名
+  # caddy:
+  #   image: caddy:2-alpine
+  #   container_name: daifu-caddy
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #     - caddy_config:/config
+  #   depends_on:
+  #     - daifu
+
+# volumes:
+#   caddy_data:
+#   caddy_config:

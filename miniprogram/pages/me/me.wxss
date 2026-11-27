@@ -1,0 +1,64 @@
+/* ===== 我的 ===== */
+.page { min-height: 100vh; padding-bottom: calc(180rpx + env(safe-area-inset-bottom)); }
+
+.me-head {
+  padding: 44rpx 36rpx 76rpx;
+}
+.me-ava {
+  width: 112rpx; height: 112rpx; border-radius: 50%;
+  background: rgba(255,255,255,.24);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52rpx; margin-right: 26rpx;
+}
+.me-nick { font-size: 34rpx; font-weight: 700; }
+.me-id { font-size: 23rpx; opacity: .82; margin-top: 8rpx; }
+
+.me-list {
+  margin: -52rpx 32rpx 0;
+  border-radius: 28rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 30rpx -14rpx rgba(20,30,50,.18);
+}
+.me-item {
+  padding: 30rpx 30rpx;
+  border-bottom-width: 1rpx; border-bottom-style: solid;
+}
+.me-ico {
+  width: 58rpx; height: 58rpx; border-radius: 16rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30rpx; margin-right: 22rpx;
+}
+.me-txt { font-size: 28rpx; }
+.me-val { font-size: 24rpx; margin-right: 12rpx; }
+.me-arrow { font-size: 32rpx; }
+
+/* 主题面板 */
+.theme-panel {
+  margin: 28rpx 32rpx 0;
+  border-radius: 28rpx;
+  padding: 30rpx;
+}
+.tp-title { font-size: 28rpx; font-weight: 700; }
+.tp-sub { font-size: 21rpx; margin-top: 8rpx; margin-bottom: 26rpx; line-height: 1.6; }
+
+.tp-grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.tp-item {
+  width: 148rpx;
+  margin-bottom: 22rpx;
+  border-radius: 16rpx;
+  border-width: 4rpx; border-style: solid;
+  overflow: hidden;
+}
+.tp-swatch { height: 76rpx; }
+.tp-c { flex: 1; }
+.tp-label {
+  font-size: 20rpx; text-align: center;
+  padding: 10rpx 4rpx 12rpx;
+  white-space: nowrap; overflow: hidden;
+}
+.tp-label-on { font-weight: 700; }
+
+.me-note {
+  text-align: center; font-size: 21rpx;
+  margin-top: 40rpx; line-height: 1.9; opacity: .85;
+}

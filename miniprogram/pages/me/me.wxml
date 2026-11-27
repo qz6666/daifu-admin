@@ -1,0 +1,65 @@
+<view class="page" style="background:{{theme.bg}};">
+
+  <!-- 头部 -->
+  <view class="me-head row center" style="background:{{theme.headBg}};">
+    <view class="me-ava">🌙</view>
+    <view class="flex1 me-name">
+      <view class="me-nick" style="color:{{theme.headFg}};">演示用户</view>
+      <view class="me-id" style="color:{{theme.headFg}};">ID 100086 · 共 {{orderCount}} 笔订单</view>
+    </view>
+  </view>
+
+  <!-- 菜单 -->
+  <view class="me-list" style="background:{{theme.card}};">
+    <view class="me-item row center" bindtap="onGoOrders" style="border-bottom-color:{{theme.line}};">
+      <view class="me-ico" style="background:{{theme.chipBg}};">🧾</view>
+      <view class="flex1 me-txt" style="color:{{theme.text}};">我的订单</view>
+      <view class="me-arrow" style="color:{{theme.sub}};">›</view>
+    </view>
+
+    <view class="me-item row center" bindtap="onToggleTheme" style="border-bottom-color:{{theme.line}};">
+      <view class="me-ico" style="background:{{theme.chipBg}};">🎨</view>
+      <view class="flex1 me-txt" style="color:{{theme.text}};">切换模板风格</view>
+      <view class="me-val" style="color:{{theme.sub}};">{{theme.name}}</view>
+      <view class="me-arrow" style="color:{{theme.sub}};">›</view>
+    </view>
+
+    <view class="me-item row center" bindtap="onAbout" style="border-bottom-color:{{theme.line}};">
+      <view class="me-ico" style="background:{{theme.chipBg}};">ℹ️</view>
+      <view class="flex1 me-txt" style="color:{{theme.text}};">关于本原型</view>
+      <view class="me-arrow" style="color:{{theme.sub}};">›</view>
+    </view>
+
+    <view class="me-item row center" bindtap="onClearData" style="border-bottom:none;">
+      <view class="me-ico" style="background:{{theme.chipBg}};">🗑️</view>
+      <view class="flex1 me-txt" style="color:{{theme.text}};">清空本地数据</view>
+      <view class="me-arrow" style="color:{{theme.sub}};">›</view>
+    </view>
+  </view>
+
+  <!-- 模板选择面板 -->
+  <view wx:if="{{showThemePanel}}" class="theme-panel" style="background:{{theme.card}};">
+    <view class="tp-title" style="color:{{theme.text}};">14 套模板</view>
+    <view class="tp-sub" style="color:{{theme.sub}};">点任意一套立即生效，所有页面同步换肤</view>
+    <view class="tp-grid">
+      <view
+        wx:for="{{themes}}"
+        wx:key="id"
+        class="tp-item {{themeId === item.id ? 'tp-on' : ''}}"
+        style="{{themeId === item.id ? 'border-color:' + theme.primary + ';' : 'border-color:transparent;'}}"
+        data-id="{{item.id}}"
+        bindtap="onPickTheme"
+      >
+        <view class="tp-swatch row">
+          <view wx:for="{{item.swatch}}" wx:for-item="c" wx:key="*this" class="tp-c" style="background:{{c}};"></view>
+        </view>
+        <view class="tp-label {{themeId === item.id ? 'tp-label-on' : ''}}" style="color:{{themeId === item.id ? theme.text : theme.sub}};">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="me-note" style="color:{{theme.sub}};">
+    本页面为 UI 原型演示
+    <view>所有数据均为本地模拟，不含真实支付能力</view>
+  </view>
+</view>

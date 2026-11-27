@@ -1,0 +1,60 @@
+<view wx:if="{{order}}" class="page" style="background:{{theme.bg}};">
+
+  <!-- 头图 -->
+  <view class="hero" style="background:{{theme.headBg}};">
+    <view class="hero-ava">🌙</view>
+    <view class="hero-txt" style="color:{{theme.headFg}};">{{order.user}} 选好了一件礼物</view>
+    <view class="hero-sub" style="color:{{theme.headFg}};">想请你帮忙付一下～</view>
+  </view>
+
+  <!-- 商品卡 -->
+  <view class="gift card" style="background:{{theme.card}};">
+    <view class="gift-thumb" style="background:{{theme.thumbBg}};">
+      <image wx:if="{{order.img}}" class="gift-img" src="{{order.img}}" mode="aspectFit" />
+      <text wx:else class="gift-emoji">{{order.emoji}}</text>
+    </view>
+    <view class="gift-body">
+      <view class="gift-name" style="color:{{theme.text}};">{{order.title}}</view>
+      <view class="gift-sub" style="color:{{theme.sub}};">{{order.spec || '标准版'}} × {{order.qty || 1}}</view>
+      <view wx:if="{{order.note}}" class="gift-note" style="background:{{theme.chipBg}};color:{{theme.text}};">
+        「{{order.note}}」
+      </view>
+      <view class="gift-amt" style="color:{{theme.accent}};">{{amountText}}</view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="info" style="background:{{theme.card}};">
+    <view class="info-row row between" style="border-bottom-color:{{theme.line}};">
+      <text class="info-label" style="color:{{theme.sub}};">订单号</text>
+      <text class="info-val" style="color:{{theme.text}};">{{order.no}}</text>
+    </view>
+    <view class="info-row row between" style="border-bottom-color:{{theme.line}};">
+      <text class="info-label" style="color:{{theme.sub}};">下单时间</text>
+      <text class="info-val" style="color:{{theme.text}};">{{order.time}}</text>
+    </view>
+    <view class="info-row row between" style="border-bottom:none;">
+      <text class="info-label" style="color:{{theme.sub}};">订单状态</text>
+      <text class="info-val" style="color:{{paid ? '#07c160' : '#ff9500'}};font-weight:600;">
+        {{paid ? '已被付过了' : '等待付款'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 操作 -->
+  <view class="actions">
+    <view wx:if="{{!paid}}" class="btn-main" style="background:{{theme.grad}};" bindtap="onPay">
+      帮 TA 付 {{amountText}}（模拟）
+    </view>
+    <view wx:else class="paid-banner" style="background:rgba(7,193,96,.1);color:#07c160;">
+      ✓ 这份心意已经付过啦
+    </view>
+    <view class="btn-ghost" style="border-color:{{theme.line}};color:{{theme.text}};margin-top:20rpx;" bindtap="onBrowse">
+      我也想去逛逛
+    </view>
+  </view>
+
+  <view class="foot" style="color:{{theme.sub}};">
+    本页面为 UI 原型演示，不接任何真实支付通道
+  </view>
+</view>

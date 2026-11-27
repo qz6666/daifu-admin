@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "代付商城",
+  "navigationBarBackgroundColor": "#1677ff",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {}
+}

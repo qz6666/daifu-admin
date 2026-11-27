@@ -1,0 +1,59 @@
+<view wx:if="{{order}}" class="page" style="background:{{theme.bg}};">
+
+  <!-- 金额头 -->
+  <view class="top" style="background:{{theme.headBg}};">
+    <view class="who">{{order.user}} 的代付订单</view>
+    <view class="amt">
+      <text class="amt-yen">¥</text>{{amountText}}
+    </view>
+    <view class="cd">请在 <text class="cd-num">{{cdText}}</text> 内完成付款</view>
+  </view>
+
+  <!-- 商品摘要 -->
+  <view class="summary card row center" style="background:{{theme.card}};">
+    <view class="sm-emoji" style="background:{{theme.thumbBg}};">
+      <image wx:if="{{order.img}}" class="sm-img" src="{{order.img}}" mode="aspectFit" />
+      <text wx:else>{{order.emoji}}</text>
+    </view>
+    <view class="flex1 sm-meta">
+      <view class="sm-name ellipsis" style="color:{{theme.text}};">{{order.title}}</view>
+      <view class="sm-sub" style="color:{{theme.sub}};">{{order.spec}} × {{order.qty}}</view>
+    </view>
+  </view>
+
+  <!-- 支付方式 -->
+  <view class="pay-list">
+    <view
+      wx:for="{{methods}}"
+      wx:key="id"
+      class="pay-item row center {{pay === item.id ? 'pay-on' : ''}}"
+      style="background:{{theme.card}};{{pay === item.id ? 'border-color:' + theme.primary + ';' : 'border-color:transparent;'}}"
+      data-id="{{item.id}}"
+      bindtap="onPick"
+    >
+      <view class="pay-ico" style="background:{{item.color}};">{{item.ico}}</view>
+      <view class="flex1 pay-meta">
+        <view class="pay-name" style="color:{{theme.text}};">{{item.name}}</view>
+        <view class="pay-desc" style="color:{{theme.sub}};">{{item.desc}}</view>
+      </view>
+      <view
+        class="radio {{pay === item.id ? 'radio-on' : ''}}"
+        style="{{pay === item.id ? 'background:' + theme.primary + ';border-color:' + theme.primary + ';' : 'border-color:' + theme.line + ';'}}"
+      >
+        <view wx:if="{{pay === item.id}}" class="radio-dot"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 合规说明 -->
+  <view class="warn">
+    <text class="warn-strong">演示环境说明：</text>
+    本页面为纯前端 UI 原型，<text class="warn-strong">不接任何真实支付通道</text>，点击下方按钮只会在本地生成一条模拟订单，不会发生任何真实扣款。
+  </view>
+
+  <view class="confirm-wrap">
+    <view class="btn-main" style="background:{{theme.grad}};" bindtap="onConfirm">
+      确认支付 {{amountText}}（模拟）
+    </view>
+  </view>
+</view>

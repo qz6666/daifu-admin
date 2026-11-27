@@ -1,0 +1,112 @@
+<view class="page" style="background:{{theme.bg}};">
+
+  <!-- 品牌头 -->
+  <view class="head" style="background:{{theme.headBg}};">
+    <view class="brand row center">
+      <view class="avatar">🌙</view>
+      <view class="brand-txt flex1">
+        <view class="brand-name" style="color:{{theme.headFg}};">{{theme.name}} · 代付商城</view>
+        <view class="brand-sub" style="color:{{theme.headFg}};">帮 TA 付一单，心意就到了</view>
+      </view>
+      <view class="theme-chip" style="color:{{theme.headFg}};">14 套模板</view>
+    </view>
+
+    <!-- 搜索 -->
+    <view class="search row center">
+      <text class="search-ico">🔍</text>
+      <input
+        class="search-input flex1"
+        value="{{keyword}}"
+        placeholder="搜索想帮 TA 付的商品"
+        placeholder-class="search-ph"
+        confirm-type="search"
+        bindinput="onSearch"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="onClearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 代付横幅 -->
+  <view class="banner row center" style="background:{{theme.bannerBg}};">
+    <view class="flex1">
+      <view class="banner-title" style="color:{{theme.bannerFg}};">好友代付 · 一键转发</view>
+      <view class="banner-sub" style="color:{{theme.bannerFg}};">下单后生成链接 / 海报，TA 打开就能付</view>
+    </view>
+    <view class="banner-emoji">🎁</view>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view class="chips" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      wx:for="{{cats}}"
+      wx:key="id"
+      class="chip {{cat === item.id ? 'chip-on' : ''}}"
+      style="{{cat === item.id ? 'background:' + theme.grad + ';color:#fff;' : 'background:' + theme.chipBg + ';color:' + theme.chipFg + ';'}}"
+      data-cat="{{item.id}}"
+      bindtap="onCat"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 标题 + 布局切换 -->
+  <view class="sec row center between">
+    <view class="sec-title" style="color:{{theme.text}};">
+      为你推荐
+      <text class="sec-count" style="color:{{theme.sub}};">共 {{total}} 件</text>
+    </view>
+    <view class="layout-sw row center">
+      <view
+        class="ls-item {{layout === 'grid' ? 'ls-on' : ''}}"
+        style="{{layout === 'grid' ? 'color:' + theme.primary + ';' : 'color:' + theme.sub + ';'}}"
+        data-layout="grid" bindtap="onLayout"
+      >⊞</view>
+      <view
+        class="ls-item {{layout === 'rows' ? 'ls-on' : ''}}"
+        style="{{layout === 'rows' ? 'color:' + theme.primary + ';' : 'color:' + theme.sub + ';'}}"
+        data-layout="rows" bindtap="onLayout"
+      >☰</view>
+      <view
+        class="ls-item {{layout === 'waterfall' ? 'ls-on' : ''}}"
+        style="{{layout === 'waterfall' ? 'color:' + theme.primary + ';' : 'color:' + theme.sub + ';'}}"
+        data-layout="waterfall" bindtap="onLayout"
+      >⊟</view>
+    </view>
+  </view>
+
+  <!-- 商品：网格 / 列表 / 瀑布 -->
+  <view class="list {{layout}}">
+    <view
+      wx:for="{{products}}"
+      wx:key="id"
+      class="p-card {{layout === 'rows' ? 'p-card-row' : ''}}"
+      style="background:{{theme.card}};"
+      data-id="{{item.id}}"
+      bindtap="onProduct"
+    >
+      <view
+        class="p-thumb {{layout === 'waterfall' ? (index % 2 === 0 ? 'tall' : 'short') : ''}}"
+        style="background:{{theme.thumbBg}};"
+      >
+        <image wx:if="{{item.img}}" class="p-img" src="{{item.img}}" mode="aspectFit" lazy-load />
+        <text wx:else class="p-emoji">{{item.emoji}}</text>
+        <view wx:if="{{item.tag && layout !== 'rows'}}" class="p-tag" style="background:{{theme.accent}};">{{item.tag}}</view>
+      </view>
+      <view class="p-body flex1">
+        <view class="p-name" style="color:{{theme.text}};">{{item.name}}</view>
+        <view wx:if="{{layout === 'rows'}}" class="p-desc" style="color:{{theme.sub}};">{{item.desc}}</view>
+        <view class="p-row row between center">
+          <view class="p-price" style="color:{{theme.accent}};">
+            <text class="p-yen">¥</text>{{item.priceText}}
+          </view>
+          <view class="p-sold" style="color:{{theme.sub}};">{{item.sold}} 人付过</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{products.length === 0}}" class="empty" style="color:{{theme.sub}};">
+    <view class="empty-icon">🔍</view>
+    <view>没有匹配的商品</view>
+  </view>
+
+  <view class="foot-tip" style="color:{{theme.sub}};">纯 UI 演示 · 不接真实支付</view>
+</view>

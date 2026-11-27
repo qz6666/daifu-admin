@@ -1,0 +1,55 @@
+/* ===== 我的订单 ===== */
+.page { min-height: 100vh; padding-bottom: calc(160rpx + env(safe-area-inset-bottom)); }
+
+.tabs { padding: 20rpx 32rpx 8rpx; }
+.tab {
+  flex: 1; text-align: center;
+  padding: 16rpx 0; border-radius: 18rpx;
+  font-size: 25rpx;
+}
+.tab-on { box-shadow: 0 4rpx 16rpx -8rpx rgba(20,30,50,.2); }
+
+.list { padding: 16rpx 32rpx 40rpx; }
+
+.oc {
+  border-radius: 28rpx; padding: 26rpx;
+  margin-bottom: 20rpx;
+}
+
+.oc-head { margin-bottom: 22rpx; }
+.oc-no { font-size: 21rpx; }
+.oc-st { font-size: 23rpx; font-weight: 700; }
+.st-wait { color: #ff9500; }
+.st-done { color: #07c160; }
+.st-closed { color: #9aa3b2; }
+.st-refund { color: #ff3b30; }
+
+.oc-body { }
+.oc-thumb {
+  width: 104rpx; height: 104rpx; border-radius: 20rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48rpx; margin-right: 22rpx; flex-shrink: 0;
+}
+.oc-img { width: 100%; height: 100%; }
+.oc-meta { min-width: 0; }
+.oc-name { font-size: 27rpx; font-weight: 600; }
+.oc-sub { font-size: 21rpx; margin-top: 8rpx; }
+.oc-amt { font-size: 30rpx; font-weight: 800; margin-left: 16rpx; }
+
+.oc-foot { justify-content: flex-end; margin-top: 22rpx; }
+.oc-btn {
+  padding: 12rpx 28rpx; border-radius: 999rpx;
+  font-size: 23rpx; font-weight: 600;
+  border-width: 1rpx; border-style: solid;
+  margin-left: 16rpx;
+  color: #fff;
+}
+.oc-btn:active { opacity: .8; }
+
+/* 空状态 */
+.empty-sub { font-size: 22rpx; margin-top: 10rpx; opacity: .8; }
+.empty-btn {
+  display: inline-block; margin-top: 36rpx;
+  padding: 20rpx 60rpx; border-radius: 999rpx;
+  color: #fff; font-size: 26rpx; font-weight: 600;
+}

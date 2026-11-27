@@ -1,0 +1,56 @@
+[Unit]
+Description=Daifu Admin Demo Server
+Documentation=https://github.com/your/repo
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+
+# 项目目录（按实际改）
+WorkingDirectory=/opt/daifu
+
+# 启动命令
+ExecStart=/usr/bin/node server/index.js
+
+# 环境变量
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOST=127.0.0.1
+Environment=TRUST_PROXY=1
+
+# 崩溃自动重启
+Restart=always
+RestartSec=3
+
+# 限制重启频率，防止无限崩溃循环
+StartLimitBurst=10
+StartLimitIntervalSec=60
+
+# 优雅关闭
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+# 日志（用 journalctl -u daifu -f 查看）
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=daifu
+
+# ---------- 安全加固 ----------
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# 只允许写这几个目录
+ReadWritePaths=/opt/daifu/server/data /opt/daifu/admin/uploads /opt/daifu/logs /opt/daifu/backups
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

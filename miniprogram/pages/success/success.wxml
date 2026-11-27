@@ -1,0 +1,38 @@
+<view class="page" style="background:{{theme.bg}};">
+  <view class="ok-wrap">
+    <view class="ok-ring">✓</view>
+    <view class="ok-title" style="color:{{theme.text}};">支付成功</view>
+    <view class="ok-amt" style="color:{{theme.accent}};">{{amountText}}</view>
+    <view class="ok-sub" style="color:{{theme.sub}};">这是一笔模拟订单，没有真实扣款</view>
+
+    <view class="ok-info" style="background:{{theme.card}};">
+      <view class="ok-row" style="border-bottom-color:{{theme.line}};">
+        <text class="ok-label" style="color:{{theme.sub}};">订单号</text>
+        <text class="ok-val" style="color:{{theme.text}};">{{order.no}}</text>
+      </view>
+      <view class="ok-row" style="border-bottom-color:{{theme.line}};">
+        <text class="ok-label" style="color:{{theme.sub}};">商品</text>
+        <text class="ok-val ellipsis" style="color:{{theme.text}};">{{order.title}}</text>
+      </view>
+      <view class="ok-row" style="border-bottom-color:{{theme.line}};">
+        <text class="ok-label" style="color:{{theme.sub}};">支付方式</text>
+        <text class="ok-val" style="color:{{theme.text}};">{{order.payName}}</text>
+      </view>
+      <view class="ok-row" style="border-bottom-color:{{theme.line}};">
+        <text class="ok-label" style="color:{{theme.sub}};">下单时间</text>
+        <text class="ok-val" style="color:{{theme.text}};">{{order.time}}</text>
+      </view>
+      <view class="ok-row" style="border-bottom:none;">
+        <text class="ok-label" style="color:{{theme.sub}};">订单状态</text>
+        <text class="ok-val" style="color:#07c160;font-weight:600;">已支付（模拟）</text>
+      </view>
+    </view>
+
+    <view class="ok-btns row">
+      <view class="btn-ghost flex1" style="border-color:{{theme.line}};color:{{theme.text}};" bindtap="goOrders">查看订单</view>
+      <view class="btn-main flex1" style="background:{{theme.grad}};margin-left:20rpx;" bindtap="goPoster">生成分享海报</view>
+    </view>
+
+    <view class="back-home" style="color:{{theme.sub}};" bindtap="goHome">返回首页</view>
+  </view>
+</view>

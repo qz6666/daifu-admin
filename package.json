@@ -1,0 +1,19 @@
+{
+  "name": "daifu-admin",
+  "version": "1.0.0",
+  "description": "代付系统演示后台（含账号体系）",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "prod": "cross-env NODE_ENV=production node server/index.js",
+    "backup": "node server/backup.js",
+    "backup:list": "node server/backup.js --list",
+    "test": "node _dev/_authtest.js && node _dev/_apitest.js && node _dev/_imgtest.js && node _dev/_test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["demo", "admin", "dashboard"],
+  "license": "MIT",
+  "private": true
+}

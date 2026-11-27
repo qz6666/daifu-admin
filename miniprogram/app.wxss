@@ -1,0 +1,93 @@
+/* ===== 全局样式 · 代付小程序原型（纯前端演示，不接真实支付） ===== */
+page {
+  background: #f6f7fb;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, button, input, textarea, image, scroll-view {
+  box-sizing: border-box;
+}
+
+/* 去掉 button 默认样式 */
+button {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  line-height: normal;
+  font-size: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+button::after { border: none; }
+
+/* ===== 通用 ===== */
+.row { display: flex; flex-direction: row; }
+.col { display: flex; flex-direction: column; }
+.between { justify-content: space-between; }
+.center { align-items: center; }
+.jcenter { justify-content: center; }
+.flex1 { flex: 1; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ellipsis2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* 演示标记 */
+.pill-demo {
+  font-size: 20rpx;
+  font-weight: 600;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 176, 32, .16);
+  color: #b57600;
+}
+
+/* 主按钮 */
+.btn-main {
+  height: 96rpx;
+  border-radius: 28rpx;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.btn-main:active { opacity: .88; }
+
+.btn-ghost {
+  height: 92rpx;
+  border-radius: 28rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-width: 1rpx;
+  border-style: solid;
+  background: transparent;
+}
+.btn-ghost:active { opacity: .7; }
+
+/* 卡片 */
+.card {
+  border-radius: 32rpx;
+  overflow: hidden;
+}
+
+/* 空状态 */
+.empty {
+  padding: 140rpx 0;
+  text-align: center;
+  font-size: 25rpx;
+}
+.empty-icon { font-size: 80rpx; opacity: .35; margin-bottom: 24rpx; }
+
+/* 安全区 */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }

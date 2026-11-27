@@ -1,0 +1,48 @@
+# ---------- 依赖 ----------
+node_modules/
+package-lock.json
+
+# ---------- 数据（运行时生成，不入库） ----------
+server/data/
+!server/data/.gitkeep
+admin/uploads/
+!admin/uploads/.gitkeep
+backups/
+logs/
+*.log
+
+# ---------- 隧道工具（52MB 二进制，不入库） ----------
+tools/cloudflared.exe
+tools/tunnel.pid
+tools/tunnel.url
+tools/tunnel.log
+tools/npmtest/
+
+# ---------- 本地素材与预览（部署不需要） ----------
+*.html
+!admin/*.html
+
+# ---------- 开发/临时文件 ----------
+_dev/
+_shots/
+_preview/
+_douyin/
+prototype/
+*.tmp
+*.bak
+_*.html
+
+# ---------- 系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 环境变量（含密钥，绝不入库） ----------
+.env
+.env.local
+.env.*.local
+
+# ---------- 编辑器 ----------
+.vscode/
+.idea/
+*.swp
