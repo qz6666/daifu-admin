@@ -1,16 +1,16 @@
 # Render 部署配置
 #
 # 用法：把仓库连到 Render，它会自动读这个文件。
-# 或者手动在 Render 控制台填这些值。
+# 或者在 Render 控制台手动填这些值。
 
 services:
   - type: web
     name: daifu-admin
     runtime: node
     plan: free
-    region: singapore          # 新加坡，国内访问相对快
+    region: singapore
     branch: main
-    buildCommand: echo "无需构建（零依赖）"
+    buildCommand: echo "零依赖，无需构建"
     startCommand: node server/index.js
     healthCheckPath: /api/ping
     autoDeploy: true
@@ -18,14 +18,14 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 10000            # Render 默认端口，不要改
-      - key: HOST
-        value: 0.0.0.0
       - key: TRUST_PROXY
-        value: "1"              # Render 有反代，需要信任 X-Forwarded-For
-      # 数据目录：指向持久磁盘（需要在控制台手动加磁盘并改成 /var/data）
-      - key: DATA_DIR
-        value: /opt/render/project/src/server/data
-      - key: UPLOAD_DIR
-        value: /opt/render/project/src/admin/uploads
+        value: "1"
+
+      # ⚠️ 重要：不要设 DATA_DIR / UPLOAD_DIR
+      # 免费版没有持久磁盘，设了反而会因为目录不存在而启动失败。
+      # 数据用下面的 SNAPSHOT 机制保存（见 部署到Render.md）
+
+      # 数据快照：把本地导出的 Base64 粘到这里，启动时自动恢复
+      # 导出命令：node tools/snapshot.js export
+      - key: SNAPSHOT
+        sync: false        # 不在仓库里写死，去控制台手动填

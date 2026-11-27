@@ -26,10 +26,14 @@ const TRUST_PROXY = process.env.TRUST_PROXY === '1';
 const ROOT = path.join(__dirname, '..');
 const ADMIN_DIR = path.join(ROOT, 'admin');
 const MP_DIR = path.join(ROOT, 'miniprogram');
-/* 上传目录：云平台可指向持久磁盘 */
+/* 上传目录
+   优先级：UPLOAD_DIR > DATA_DIR/uploads > admin/uploads
+   这样云平台只配 DATA_DIR 一个变量，上传目录自动跟着走 */
 const UPLOAD_DIR = process.env.UPLOAD_DIR
   ? path.resolve(process.env.UPLOAD_DIR)
-  : path.join(ROOT, 'admin', 'uploads');
+  : process.env.DATA_DIR
+    ? path.join(path.resolve(process.env.DATA_DIR), 'uploads')
+    : path.join(ROOT, 'admin', 'uploads');
 if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 console.log('[server] 上传目录:', UPLOAD_DIR);
 
@@ -41,6 +45,13 @@ function ensureData() {
     seed();
   }
 }
+/* 云平台：先从环境变量恢复数据快照（如果有） */
+try {
+  require('../tools/snapshot').restoreOnBoot();
+} catch (e) {
+  console.warn('[snapshot] 模块加载失败:', e.message);
+}
+
 ensureData();
 
 /* 首次启动生成超管账号，密码打印在控制台 */

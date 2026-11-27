@@ -1,302 +1,259 @@
 # 部署到 Render（GitHub 自动部署）
 
-Render 是一个免费的云平台，连上 GitHub 后自动构建部署，自带 HTTPS 域名。
+代码已经在 GitHub：**https://github.com/qz6666/daifu-admin**
+
+Render 免费、自带 HTTPS、不用开自己电脑。但有几个坑要先知道。
 
 ---
 
-## ⚠️ 先说清楚免费版的坑
+## ⚠️ 免费版的三个坑
 
-Render 免费版有三个硬限制，**不了解会踩坑**：
+| 限制 | 影响 |
+|---|---|
+| **文件系统临时** | 重新部署/重启后，数据全丢 |
+| **15 分钟无访问休眠** | 下次访问等 30-60 秒唤醒 |
+| **每月 750 小时** | 单服务够用（一月 730 小时） |
 
-| 限制 | 影响 | 应对 |
-|---|---|---|
-| **文件系统是临时的** | 每次重新部署/重启，数据全丢 | 必须挂持久磁盘（付费）或用外部存储 |
-| **15 分钟无访问会休眠** | 下次访问要等 30-60 秒唤醒 | 用定时任务保活，或接受冷启动 |
-| **每月 750 小时** | 单个服务够用（一个月 730 小时） | 别开多个服务 |
+**数据会丢**是最大问题。我做了两个方案应对：
 
-**关键问题**：免费版**不支持持久磁盘**（Disk 功能要 Starter $7/月）。
-所以数据会丢，这是无法绕过的。
-
-### 三个选择
-
-| 方案 | 成本 | 数据 | 适合 |
-|---|---|---|---|
-| **A. 免费版 + 数据可丢** | $0 | 重启就重置 | 纯演示，给别人看看界面 |
-| **B. Starter + 持久磁盘** | $7/月 | 永久保存 | 真的要存数据 |
-| **C. 免费版 + 外部存储** | $0 | 存 Supabase/Upstash | 想省钱又要存数据（要改代码） |
-
-**下面的步骤按方案 A 走**（免费）。如果你要数据不丢，看文末「方案 B」。
+- **方案 A**：接受数据重置（重启后自动重新生成种子数据，界面照常能用）
+- **方案 B**：用 `SNAPSHOT` 环境变量保存关键数据（账号、商品、订单）
 
 ---
 
-## 前置：推到 GitHub
+## 部署步骤（5 分钟）
 
-### 1. 初始化仓库
+### 1. 打开 Render
 
-```bash
-cd F:\搭建小程序
+[render.com](https://render.com) → 用 **GitHub 账号**登录
 
-# 设置你的身份（换成你自己的）
-git config --global user.name "你的名字"
-git config --global user.email "你的邮箱"
-
-# 初始化
-git init
-git branch -M main
-```
-
-### 2. 确认 .gitignore 生效
-
-`.gitignore` 已经排除了：
-- `tools/cloudflared.exe`（52MB 二进制）
-- `_douyin/`（9MB 视频素材）
-- `server/data/`（运行时数据）
-- `_dev/`、`_shots/`（开发文件）
-
-检查一下要提交多少：
-
-```bash
-git add .
-git status --short | Measure-Object -Line
-```
-
-应该只有 60 来个文件，几 MB。如果看到 `cloudflared.exe` 或 `video.mp4`，说明 .gitignore 没生效。
-
-### 3. 提交并推送
-
-```bash
-git commit -m "初始提交：代付系统演示后台"
-
-# 在 GitHub 上先创建一个空仓库（不要勾选 README）
-# 然后把地址换成你的
-git remote add origin https://github.com/你的用户名/daifu-admin.git
-git push -u origin main
-```
-
-如果推送要密码，GitHub 现在要求用 **Personal Access Token**：
-Settings → Developer settings → Personal access tokens → Generate new token → 勾 `repo` 权限 → 复制 token 当密码用。
-
----
-
-## 部署到 Render
-
-### 1. 注册
-
-打开 [render.com](https://render.com)，用 **GitHub 账号**登录（最方便，会自动授权访问仓库）。
-
-不需要信用卡就能用免费版。
+免费版不需要信用卡。
 
 ### 2. 创建 Web Service
 
-1. 点右上角 **New +** → **Web Service**
+1. **New +** → **Web Service**
 2. 选 **Build and deploy from a Git repository**
-3. 连接你的 GitHub，选 `daifu-admin` 仓库
+3. 授权 GitHub，选仓库 `qz6666/daifu-admin`
 4. 填配置：
 
-| 字段 | 填什么 |
+| 字段 | 值 |
 |---|---|
-| **Name** | `daifu-admin`（会变成域名前缀） |
-| **Region** | **Singapore**（离国内最近） |
+| **Name** | `daifu-admin` |
+| **Region** | **Singapore** |
 | **Branch** | `main` |
 | **Runtime** | `Node` |
-| **Build Command** | 留空，或填 `echo "无需构建"` |
+| **Build Command** | `echo "零依赖，无需构建"` |
 | **Start Command** | `node server/index.js` |
-| **Plan** | **Free** |
+| **Instance Type** | **Free** |
 
-5. 点 **Advanced** → **Add Environment Variable**，加这些：
+### 3. 加环境变量
+
+展开 **Advanced** → **Add Environment Variable**：
 
 | Key | Value |
 |---|---|
 | `NODE_ENV` | `production` |
 | `TRUST_PROXY` | `1` |
-| `HOST` | `0.0.0.0` |
 
-> `PORT` 不用加，Render 自动注入（默认 10000）。
+> **不要加** `PORT`（Render 自动注入）、**不要加** `DATA_DIR`（免费版无持久磁盘，会启动失败）
 
-6. 点 **Create Web Service**
+### 4. 点 Create Web Service
 
-### 3. 等构建
-
-Render 会自动：
-1. 拉代码
-2. 装依赖（本项目零依赖，几秒完成）
-3. 启动 `node server/index.js`
-4. 分配一个 `https://daifu-admin-xxxx.onrender.com` 的地址
-
-看 **Logs** 标签，等到出现：
+等 1-2 分钟，Logs 里看到这个就成了：
 
 ```
-代付系统 · 演示服务端已启动
+[store] 数据目录: /opt/render/project/src/server/data
+[seed] users=8 events=196 orders=7
+  代付系统 · 演示服务端已启动
   ─────────────────────────────────────
   监听       0.0.0.0:10000  [生产模式]
-  管理后台   http://127.0.0.1:10000/admin
-  ...
   ┌─────────────────────────────────────┐
   │  首次启动，已生成超级管理员账号      │
   └─────────────────────────────────────┘
   账号：admin
-  密码：admin1a2b3c
+  密码：admin2aea1c        ← 记下来
 ```
 
-**记下这个密码**，登录要用。
+### 5. 访问
 
-### 4. 访问
+地址形如：`https://daifu-admin-xxxx.onrender.com/admin`
 
-打开 `https://你的服务名.onrender.com/admin`
-
-第一次打开可能要等 **30-60 秒**（免费版冷启动），之后会快。
-
-用上面的账号密码登录，然后**立刻改密码**。
+第一次打开要等 30-60 秒（冷启动）。用日志里的账号密码登录，**立刻改密码**。
 
 ---
 
-## 部署后必做
+## 方案 B：数据不丢（SNAPSHOT 机制）
 
-### 改密码
+Render 免费版不能挂磁盘，但我做了一个「数据快照」机制：
 
-登录 → 账号管理 → 编辑 admin → 填新密码 → 保存
+把账号/商品/订单压缩成 Base64 字符串，存到环境变量里，启动时自动恢复。
 
-### 创建账号给别人
+### 导出快照
 
-账号管理 → 新建账号 → 选角色 → 把账号密码发给对方。
-
-### 记住：数据会丢
-
-免费版每次重新部署、或者服务休眠后重启，数据都会重置成初始状态（8 个用户、12 件商品、随机订单）。
-
-**这不影响演示**——重启后自动重新生成种子数据，看起来还是正常的。
-
-但如果你创建了账号、改了商品，重启后就没了。
-
----
-
-## 让服务不休眠（免费）
-
-免费版 15 分钟无访问就休眠。用免费监控服务定期访问一下就能保活：
-
-### 用 UptimeRobot（免费）
-
-1. 注册 [uptimerobot.com](https://uptimerobot.com)（免费版够用）
-2. Add New Monitor
-3. 填：
-   - Monitor Type: `HTTP(s)`
-   - Friendly Name: `代付后台`
-   - URL: `https://你的服务名.onrender.com/api/ping`
-   - Monitoring Interval: **5 minutes**
-4. 保存
-
-这样每 5 分钟自动访问一次，服务就不会休眠了。
-
-> ⚠️ 注意：Render 免费版每月 750 小时，24 小时不停跑是 730 小时，勉强够。但如果你还开了别的服务就会超额。
-
-### 用 cron-job.org
-
-同理，注册 [cron-job.org](https://cron-job.org)，创建一个每 5 分钟访问 `/api/ping` 的任务。
-
----
-
-## 自动部署
-
-Render 默认开启自动部署：**你往 GitHub push 代码，它自动重新部署**。
+在**本地**（数据最新的那台机器）跑：
 
 ```bash
-# 改完代码
-git add .
-git commit -m "更新了 xxx"
-git push
+cd F:\搭建小程序
+node tools/snapshot.js export
 ```
 
-等 1-2 分钟，Render 自动更新。
+会输出一大串 Base64（约 3KB）：
 
-可以在 Settings → **Auto-Deploy** 关掉，改成手动点 Deploy。
+```
+=== 数据快照 ===
+原始大小: 6.6 KB
+压缩后:   2.2 KB
+Base64:   2.9 KB
+
+把下面这串复制到 Render 的 SNAPSHOT 环境变量：
+
+H4sIAAAAAAAAA+1dW2/bNhR+16/Q...
+```
+
+### 填到 Render
+
+Render 控制台 → 你的服务 → **Environment** → **Add Environment Variable**：
+
+| Key | Value |
+|---|---|
+| `SNAPSHOT` | 粘贴那串 Base64 |
+
+保存后服务会重新部署，启动日志里会看到：
+
+```
+[snapshot] 已从环境变量恢复 4 个文件
+```
+
+### 什么时候要重新导出
+
+改了账号、商品、订单之后，想让 Render 上也同步，就要：
+1. 本地 `node tools/snapshot.js export`
+2. 复制新的 Base64
+3. 到 Render 更新 `SNAPSHOT` 变量
+
+**这有点麻烦**，所以：
+
+- 只是演示给人看 → **用方案 A**，别管数据
+- 真要长期保存数据 → **升级到 $7/月 Starter + 磁盘**，见下面
+
+> ⚠️ 环境变量有大小限制（约 64KB）。快照现在 3KB，但如果订单积累到几百条会超。
+> 快照只存 `accounts / products / orders / users`，**不存 events**（行为日志太大）。
 
 ---
 
-## 方案 B：要数据不丢（$7/月）
+## 方案 C：$7/月 挂磁盘（真正持久化）
 
-如果数据必须保存，升级到 Starter 计划并挂磁盘：
+数据要长期保存，这是唯一干净的做法。
 
-1. Render 控制台 → 你的服务 → **Settings** → 改 Plan 为 **Starter**
+1. Render 控制台 → 服务 → **Settings** → Plan 改成 **Starter**（$7/月）
 2. 左侧 **Disks** → **Add Disk**
    - Name: `data`
    - Mount Path: `/var/data`
    - Size: `1 GB`
-3. 回到 **Environment**，改两个变量：
+3. **Environment** 加两个变量：
 
 | Key | Value |
 |---|---|
 | `DATA_DIR` | `/var/data` |
 | `UPLOAD_DIR` | `/var/data/uploads` |
 
-4. 保存，服务会重新部署
+4. 保存 → 重新部署
 
-这样数据就存在持久磁盘上，重启不丢。
+这样数据（含上传的商品图）都存在持久磁盘，重启不丢，也不用再折腾 SNAPSHOT。
 
-> 也可以把 `UPLOAD_DIR` 设成 `/var/data/uploads`，上传的商品图也持久化。
+---
+
+## 让服务不休眠（免费）
+
+免费版 15 分钟无访问就休眠，下次访问等 30-60 秒。
+
+### 用 UptimeRobot 保活
+
+1. 注册 [uptimerobot.com](https://uptimerobot.com)（免费）
+2. **Add New Monitor**
+   - Type: `HTTP(s)`
+   - URL: `https://你的服务名.onrender.com/api/ping`
+   - Interval: **5 minutes**
+3. 保存
+
+每 5 分钟自动访问一次，服务就不会休眠。
+
+> ⚠️ 这样 24 小时不停跑约 730 小时/月，Render 免费额度 750 小时，勉强够。
+> 如果开了第二个服务就会超额。
+
+---
+
+## 自动部署
+
+Render 默认开启：**你 push 代码，它自动重新部署**。
+
+```bash
+cd F:\搭建小程序
+git add .
+git commit -m "改了 xxx"
+git push
+```
+
+等 1-2 分钟自动更新。想关掉就去 Settings → **Auto-Deploy** 关闭。
 
 ---
 
 ## 常见问题
 
-### 部署失败：Build failed
+### Build failed
 
 看 Logs。常见原因：
-- Start Command 写错（应该是 `node server/index.js`）
-- 端口不是 `process.env.PORT`（本项目已处理）
+- Start Command 写错 → 必须是 `node server/index.js`
+- 加了 `DATA_DIR` 但没挂磁盘 → 删掉这个变量
 
-### 打开是 502 / Application failed to start
+### Application failed to start
 
-看 Logs 最后几行。通常是：
-- `DATA_DIR` 路径不可写 → 删掉这个环境变量，用默认路径
-- 端口冲突 → 确认代码里是 `process.env.PORT || 3000`
+Logs 最后几行会有具体错误。最可能是 `DATA_DIR` 指向不存在的路径。
 
-### 打开很慢（30-60 秒）
+### 打开 502 / 白屏
 
-免费版冷启动，正常。配 UptimeRobot 保活能解决。
+免费版冷启动，等 30-60 秒再刷新。
 
 ### 数据没了
 
-免费版正常现象。要保存数据请升级到 Starter + 磁盘（方案 B）。
+免费版正常现象。看上面方案 B 或 C。
 
 ### 图片上传后不显示
 
-免费版文件系统临时，重启就丢。要持久化需要方案 B 的磁盘。
+免费版文件系统临时，重启就丢。要持久化用方案 C。
 
-### 域名太长
+### 域名太长想改
 
-Render 免费版域名是 `服务名-随机串.onrender.com`，不能自定义。
-要自定义域名需要绑定自己的域名（免费版支持，但需要你先有域名）。
+免费版域名是 `服务名-随机串.onrender.com`，不能改。想自定义域名：
+Settings → **Custom Domain** → 填你的域名 → 按提示配 DNS。
 
 ---
 
-## 免费方案对比
+## 和其他免费方案对比
 
 | | Render 免费 | Cloudflare Tunnel | 云服务器 |
 |---|---|---|---|
 | 成本 | $0 | $0 | ¥30-60/月 |
-| 地址 | 固定 | 每次变 | 固定 |
-| 需要开自己电脑 | **否** ✅ | 是 | 否 |
-| 数据持久 | ❌ 丢 | ✅ 存本机 | ✅ |
-| 冷启动 | 有（30-60s） | 无 | 无 |
-| 稳定性 | 一般 | 取决你网络 | 高 |
+| 要开自己电脑 | **否** ✅ | 是 | 否 |
+| 地址固定 | **是** ✅ | 每次变 | 是 |
+| 数据持久 | ❌ | ✅ 存本机 | ✅ |
+| 冷启动 | 有 | 无 | 无 |
+| 稳定性 | 一般 | 看网络 | 高 |
 
-**建议**：
-- **只是给别人看看界面** → Render 免费版（不用开电脑，最省心）
-- **要存数据 + 不花钱** → 继续用 Cloudflare Tunnel（数据在你本机）
-- **正经长期用** → 云服务器
+**怎么选**：
+- **只想让别人看看界面** → Render（不用开电脑，最省心）
+- **数据要留着** → Cloudflare Tunnel（数据在本机，看 [免费部署.md](免费部署.md)）
+- **正经长期用** → 云服务器（看 [DEPLOY.md](DEPLOY.md)）
 
 ---
 
 ## 一句话总结
 
-```bash
-# 1. 推到 GitHub
-git init && git add . && git commit -m "init"
-git remote add origin https://github.com/你/daifu-admin.git
-git push -u origin main
-
-# 2. Render 上 New → Web Service → 选仓库 → Free → Create
-# 3. 等 2 分钟，拿 https://xxx.onrender.com/admin
+```
+1. GitHub 已有代码 ✅（https://github.com/qz6666/daifu-admin）
+2. Render → New Web Service → 选仓库 → Free → Create
+3. 等 2 分钟 → https://xxx.onrender.com/admin
+4. 日志里拿初始密码 → 登录 → 改密码
 ```
 
 数据会丢，但界面能看，适合演示。
