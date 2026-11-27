@@ -1,7 +1,6 @@
-# Render 部署配置
-#
-# 用法：把仓库连到 Render，它会自动读这个文件。
-# 或者在 Render 控制台手动填这些值。
+# Render deployment config
+# Usage: connect this repo to Render, it reads this file automatically.
+# Or fill the same values manually in the Render dashboard.
 
 services:
   - type: web
@@ -10,7 +9,7 @@ services:
     plan: free
     region: singapore
     branch: main
-    buildCommand: echo "零依赖，无需构建"
+    buildCommand: echo "no build needed"
     startCommand: node server/index.js
     healthCheckPath: /api/ping
     autoDeploy: true
@@ -20,12 +19,7 @@ services:
         value: production
       - key: TRUST_PROXY
         value: "1"
-
-      # ⚠️ 重要：不要设 DATA_DIR / UPLOAD_DIR
-      # 免费版没有持久磁盘，设了反而会因为目录不存在而启动失败。
-      # 数据用下面的 SNAPSHOT 机制保存（见 部署到Render.md）
-
-      # 数据快照：把本地导出的 Base64 粘到这里，启动时自动恢复
-      # 导出命令：node tools/snapshot.js export
-      - key: SNAPSHOT
-        sync: false        # 不在仓库里写死，去控制台手动填
+      # Do NOT set DATA_DIR or UPLOAD_DIR on the free plan.
+      # Free instances have no persistent disk; those paths would fail to start.
+      # To keep data across restarts, use the SNAPSHOT env var instead
+      # (see 部署到Render.md), or upgrade to Starter + Disk.
